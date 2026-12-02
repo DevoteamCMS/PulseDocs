@@ -57,7 +57,7 @@ The client ID must be set explicitly. Pulse does not let apps register themselve
 
 ## Connect Your AI App
 
-The Pulse MCP server is always hosted by Devoteam - there is nothing to install or run. You only add its connection settings: in Claude (web and desktop) as a connector in your Claude account, and in Claude Code, Codex, VS Code and Gemini CLI in a settings file on your computer.
+Pulse MCP is always hosted by Devoteam. There is nothing to install or run on your computer. You only add the connection settings to your AI app: in Claude web and desktop as a connector in your Claude account; in Claude Code, Codex, VS Code and Gemini CLI as settings on your computer.
 
 ### Claude (web and desktop)
 
@@ -101,7 +101,7 @@ Any app can connect if it meets all three conditions:
 
 - It supports **remote MCP servers over HTTP** (also called Streamable HTTP).
 - It lets you **enter an OAuth client ID** for the server, without a client secret.
-- It finishes the sign-in on **your own computer** - a `http://localhost` or `http://127.0.0.1` address - which is how command-line and desktop apps normally do it.
+- It finishes the sign-in on **your own computer** - a `http://localhost` or `http://127.0.0.1` address - which is how command-line and desktop apps normally do it. Claude web and desktop are the one exception: they finish the sign-in on Claude's own address, which Pulse accepts, and are set up as described under [Claude (web and desktop)](#claude-web-and-desktop).
 
 Add the server with the values from [Connection Details](#connection-details), then start the sign-in from the app. Where the client ID goes differs per app:
 
@@ -126,7 +126,7 @@ For VS Code, the entry in `.vscode/mcp.json` or in your user `mcp.json` looks li
 }
 ```
 
-Apps that finish the sign-in on their own web address or through a custom link are refused by Pulse with an *Invalid parameter: redirect_uri* message. VS Code for the Web is one example, and so are Cursor versions that sign in through a `cursor://` link. If your app is refused, contact Devoteam support and say which app you use.
+Apart from Claude web and desktop, apps that finish the sign-in on their own web address or through a custom link are refused by Pulse with an *Invalid parameter: redirect_uri* message. VS Code for the Web is one example, and so are Cursor versions that sign in through a `cursor://` link. If your app is refused, contact Devoteam support and say which app you use.
 
 ---
 
@@ -193,7 +193,7 @@ When Pulse refuses a question, the assistant gets the reason and passes it on, s
 ### The sign-in fails with "Invalid parameter: redirect_uri"
 {: .no_toc }
 
-The app finishes its sign-in on an address Pulse does not accept. Apps that finish it on your own computer work; see [Other apps](#other-apps).
+The app finishes its sign-in on an address Pulse does not accept. Pulse accepts Claude web and desktop, which finish it on Claude's own address, and any other app that finishes it on your own computer; see [Other apps](#other-apps).
 
 ### The app reports a registration error
 {: .no_toc }
