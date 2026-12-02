@@ -120,5 +120,6 @@ Shared by every tier, and the reason the rest works:
 - See what Cloud Essentials includes, screen by screen: [Cloud Essentials](cloud-inventory.md)
 - Set up ownership so costs and resources can be attributed: [Asset Ownership](asset-ownership.md)
 - Upgrade to Pulse Premium, cancel it or pay an invoice: [Plans & Billing](billing.md)
+- Ask your AI assistant about your Pulse data: [Pulse MCP Server](mcp-server.md)
 - Leaving, or removing a cloud: [Offboarding](offboarding.md)
 - Talk to us about managed services: [Cloud Managed Services](https://www.devoteam.com/services/cloud-managed-services)
