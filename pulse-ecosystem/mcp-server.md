@@ -57,6 +57,8 @@ The client ID must be set explicitly. Pulse does not let apps register themselve
 
 ## Connect Your AI App
 
+The Pulse MCP server is always hosted by Devoteam - there is nothing to install or run. You only add its connection settings: in Claude (web and desktop) as a connector in your Claude account, and in Claude Code, Codex, VS Code and Gemini CLI in a settings file on your computer.
+
 ### Claude (web and desktop)
 
 Pulse is added as a **custom connector**, on any Claude plan.
