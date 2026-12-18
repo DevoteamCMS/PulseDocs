@@ -12,9 +12,9 @@ This document describes what actions Customer can take to offboard to Devoteam C
 
 ## Offboarding for Cloud Essentials Customers:
 
-1. Remove Cost exports from PULSE Cloud Management.
-2. Remove Cloud Subscriptions from PULSE Cloud Management.
-3. Remove Cloud Credentials from PULSE Cloud Management.
+1. Remove Cost exports from PULSE Connector Management.
+2. Remove Cloud Subscriptions from PULSE Connector Management.
+3. Remove Cloud Credentials from PULSE Connector Management.
 4. Remove Cloud Credentials from Customer Cloud infrastructure.
 5. Remove Users from PULSE User Management.
 6. Leave data expiration and deletion to our cleanup process.

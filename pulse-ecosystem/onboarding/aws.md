@@ -76,7 +76,7 @@ Use the **automated federated** flow unless your organisation specifically requi
 
 ## Automated Setup - Federated Role (Recommended)
 
-1. In Pulse, go to **Cloud Management → Onboarding → AWS**
+1. In Pulse, open **Administration → Connector Management**, click **Start Onboarding** and select **AWS** as the **Cloud provider**
 2. Follow the wizard to configure your options:
    - Your AWS Organization's **Management (payer) Account ID** and **Organization root ID**
    - The **scanner role name** Pulse will create and assume (default `PulseCloudConnect`)
@@ -199,7 +199,7 @@ It carries a single inline policy granting:
 | Resources, findings and costs load in Pulse | Up to 24 hours |
 | Cost data - needs the first CUR delivery, which AWS usually makes within 24 hours | Up to 24 hours |
 
-If deployment takes longer than the 10-minute window shown in the wizard, Pulse keeps checking in the background - check back on Cloud Management after a couple of hours if it has not completed.
+If deployment takes longer than the 10-minute window shown in the wizard, Pulse keeps checking in the background - check back on **Connector Management** after a couple of hours if it has not completed.
 
 **If the stack fails:** fix the underlying cause - most often a pre-existing AWS Config recorder or Security Hub delegated administrator, see the toggle guidance above - and deploy again.
 
@@ -601,8 +601,8 @@ If you brought your own bucket rather than letting the Data Exports console crea
 ### PULSE Configuration - Onboarding SA
 
 1. Login to the [PULSE](https://pulse.devoteam.com/platform/login) platform
-2. Open [Cloud Management](https://pulse.devoteam.com/platform/cloud-management) under Administration (left bottom corner) - the same place as the onboarding wizard
-3. Add AWS credentials
+2. Open **Administration → Connector Management** and click **Start Onboarding**, select **AWS** as the **Cloud provider** and choose **Manual**
+3. Enter the AWS credentials
    - Access Key ID
    - Secret Access Key
    - Role Name
@@ -611,14 +611,33 @@ If you brought your own bucket rather than letting the Data Exports console crea
 
 ### PULSE Configuration - Onboarding Cost Export
 
-**Onboard the AWS accounts first.** Pulse maps cost data onto accounts it already knows about, matched on the **Project Name** you enter below. If the account has not been onboarded yet, Pulse resolves the export against the wrong account and fails to access it. See [Onboarding Q&A: Must accounts be onboarded before adding a cost export?](faq.md#must-accounts-be-onboarded-before-i-add-a-cost-export)
+**Onboard the AWS accounts first.** Pulse maps cost data onto accounts it already knows about, matched on the **Account ID** you enter below. If the account has not been onboarded yet, Pulse resolves the export against the wrong account and fails to access it. See [Onboarding Q&A: Must accounts be onboarded before adding a cost export?](faq.md#must-accounts-be-onboarded-before-i-add-a-cost-export)
 
 1. Login to the [PULSE](https://pulse.devoteam.com/platform/login) platform
-2. Open [Cloud Management](https://pulse.devoteam.com/platform/cloud-management) under Administration (left bottom corner)
-3. Add Billing Export Configuration
-   - Project Name [Account name where the cost export data set is located]
-   - Cost Export URL [Example: `https://us-east-1.console.aws.amazon.com/s3/buckets/costexportss3bucket?region=us-east-1&bucketType=general&prefix=Pulse/DailyExports/`]
+2. Open **Administration → Connector Management**, select **Credentials & Cost Exports** on the connector's row, and open the **Cost Exports** tab, then click **Add**
+3. Enter the cost export details
+   - **Account ID** - the account where the cost export data set is located
+   - **Export Link** [Example: `https://us-east-1.console.aws.amazon.com/s3/buckets/costexportss3bucket?region=us-east-1&bucketType=general&prefix=Pulse/DailyExports/`]
 4. Save [done]
+
+---
+
+## After Onboarding - Check It Worked
+
+When onboarding completes, Pulse has detected your setup. That does not yet mean Pulse can see every account. The stack deploys to member accounts through a StackSet, which takes longer in a large organisation, so check your connector once onboarding finishes, whichever method you used:
+
+1. In Pulse, open **Administration → [Connector Management](connector-management.md)** and find your AWS connector
+2. Check **Subscription Count**. It should match the number of accounts you meant to onboard. **0** means Pulse cannot see any account yet
+3. Expand the row. Every account you meant to onboard should be listed, with **Subscription Status** **Connected**
+4. Check for issues. **Onboarding Status**, **Cost Data** or an account showing an issue count, for example *Connected (1 Issue)*, or **Disconnected** means something needs attention. Select **View Details** on that account to open its **Readiness Checks** and see which check is not passing
+
+**If accounts are missing or the count is 0,** first make sure the stack and its StackSet have finished deploying, then check again after the next **Last Credentials Check**. If they are still missing:
+
+- **Automated setup:** check **CloudFormation → Events** and **CloudFormation → StackSets** for failed instances. Fix the cause and deploy the stack again. Deploying again is safe
+- **Manual setup:** check each missing account against the [Per-Account Readiness Checklist](#per-account-readiness-checklist) below
+- Make sure the missing accounts belong to the AWS Organization you onboarded
+
+**After you fix something,** Pulse picks up the change at its next check, so an issue can stay visible until then. If it is still there after 24 hours, contact support with your management account ID, the failing readiness check and the stack events.
 
 ---
 
