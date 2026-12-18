@@ -16,7 +16,7 @@ nav_order: 4
 
 ## The Connectors Table
 
-Each row is one connector:
+Each row is one connector. **Subscription** is a generic name: for each cloud it means that cloud's own unit - Azure subscriptions, Google Cloud projects or AWS accounts.
 
 - **Onboarding Status** - **Connected**, **Disconnected** or **Pending**. A connected connector with problems shows the number of issues, for example *Connected (2 Issues)*.
 - **Credentials Name** and **Tenants** - which credentials these are and the tenants they cover.
@@ -25,6 +25,8 @@ Each row is one connector:
 - **Last Credentials Check** - when Pulse last checked the credentials.
 
 Expand a row to see its subscriptions, each with a status of **Connected**, **Disconnected** or **Unchecked**. Select **View Details** on a subscription to open its **Readiness Checks** in a new tab: the individual checks Pulse runs, grouped, with the status of each.
+
+This table is also where you check that a new onboarding worked. See *After Onboarding - Check It Worked* on the [Azure](azure.md#after-onboarding---check-it-worked), [Google Cloud](google.md#after-onboarding---check-it-worked) or [AWS](aws.md#after-onboarding---check-it-worked) page.
 
 ## Credentials & Cost Exports
 

@@ -79,7 +79,7 @@ Use the **automated federated** flow unless your Google Cloud has no organisatio
 
 ## Automated Setup - Federated (Recommended)
 
-1. In Pulse, go to **Cloud Management → Onboarding → Google Cloud**
+1. In Pulse, open **Administration → Connector Management**, click **Start Onboarding** and select **Google Cloud** as the **Cloud provider**
 2. On step **1. Onboard**, choose **Automatic** (marked Recommended) and click Next
 3. On step **2. Cloud Set Up (Automated)**, configure:
    - **Service Account Prefix** - names the service account the script creates (default `pulse-reader`; up to 12 lowercase letters, numbers and hyphens). Pulse adds a generated suffix, so the account looks like `pulse-reader-<suffix>@<host-project-id>.iam.gserviceaccount.com`.
@@ -227,7 +227,7 @@ The script stops at the first failed step: it prints *FAILED Step N*, lists what
 
 Detailed cost data additionally depends on your BigQuery billing export, which Google populates on its own schedule.
 
-**If the Finalize countdown lapses,** nothing is lost. The roughly 10-minute timer only reflects that Pulse has not detected the onboarding *yet*. Pulse shows *Deployment is taking longer than expected*, keeps checking in the background, and completes onboarding automatically once it detects it - return to **Cloud Management** after about 2 hours to confirm. If the deployment genuinely failed, contact support.
+**If the Finalize countdown lapses,** nothing is lost. The roughly 10-minute timer only reflects that Pulse has not detected the onboarding *yet*. Pulse shows *Deployment is taking longer than expected*, keeps checking in the background, and completes onboarding automatically once it detects it - return to **Connector Management** after about 2 hours to confirm. If the deployment genuinely failed, contact support.
 
 **If a step reports FAILED,** fix the cause and run the same script again. A second run reuses the service account and the role it finds instead of failing on them, and applies the remaining steps. Click **Download Script** on the Finalize step to keep a copy for this.
 
@@ -391,8 +391,8 @@ To start collecting your Cloud Billing data, you must enable Cloud Billing data 
 Stage 2, first part - do this once the prerequisites above are complete.
 
 1. Login to the [PULSE](https://pulse.devoteam.com/platform/login) platform
-2. Open [Cloud Management](https://pulse.devoteam.com/platform/cloud-management) under Administration (left bottom corner) - the same place as the onboarding wizard
-3. Add Google Organisation using SA credentials, example:
+2. Open **Administration → Connector Management** and click **Start Onboarding**, select **Google Cloud** as the **Cloud provider** and choose **Manual**
+3. Add the Google organisation using the Service Account key, for example:
 
    ```json
    {
@@ -415,13 +415,32 @@ Stage 2, first part - do this once the prerequisites above are complete.
 
 Stage 2, second part - add this after the Service Account is onboarded.
 
-**Onboard the organisation first.** Pulse maps cost data onto projects it already knows about, matched on the project in the **Cost Export Table ID** you enter below. If the project has not been onboarded yet, Pulse resolves the export against the wrong account and fails to access it. See [Onboarding Q&A: Must accounts be onboarded before adding a cost export?](faq.md#must-accounts-be-onboarded-before-i-add-a-cost-export)
+**Onboard the organisation first.** Pulse maps cost data onto projects it already knows about, matched on the project in the **Cost Export Name** you enter below. If the project has not been onboarded yet, Pulse resolves the export against the wrong account and fails to access it. See [Onboarding Q&A: Must accounts be onboarded before adding a cost export?](faq.md#must-accounts-be-onboarded-before-i-add-a-cost-export)
 
 1. Login to the [PULSE](https://pulse.devoteam.com/platform/login) platform
-2. Open [Cloud Management](https://pulse.devoteam.com/platform/cloud-management) under Administration (left bottom corner)
-3. Add Billing Export Configuration
-   - **Cost Export Table ID** - `projectname.datasetname.tablename`, can be copied from: BigQuery → SQL Workspace → Project → DataSet → Table → Details → Table ID
+2. Open **Administration → Connector Management**, select **Credentials & Cost Exports** on the connector's row, and open the **Cost Exports** tab, then click **Add**
+3. Enter the cost export details
+   - **Cost Export Name** - `projectname.datasetname.tablename`, can be copied from: BigQuery → SQL Workspace → Project → DataSet → Table → Details → Table ID
 4. Save [done]
+
+---
+
+## After Onboarding - Check It Worked
+
+**Onboarding completed successfully** means Pulse has detected your setup. It does not yet mean Pulse can see every project. New permissions can take a while to take effect, so check your connector once onboarding finishes, whichever method you used:
+
+1. In Pulse, open **Administration → [Connector Management](connector-management.md)** and find your Google Cloud connector
+2. Check **Subscription Count**. It should match the number of projects you meant to onboard. **0** means Pulse cannot see any project yet
+3. Expand the row. Every project you meant to onboard should be listed, with **Subscription Status** **Connected**
+4. Check for issues. **Onboarding Status**, **Cost Data** or a project showing an issue count, for example *Connected (1 Issue)*, or **Disconnected** means something needs attention. Select **View Details** on that project to open its **Readiness Checks** and see which check is not passing
+
+**If projects are missing or the count is 0,** first give the new permissions time to take effect, then check again after the next **Last Credentials Check**. If they are still missing:
+
+- **Automated setup:** check the script output for a step that reports FAILED. Fix the cause and **run the same script again**. Running it again is safe, and it applies the remaining steps
+- **Manual setup:** check the role bindings and APIs against the [Readiness Checklist](#readiness-checklist) below
+- Make sure the missing projects belong to the organisation you onboarded
+
+**After you fix something,** Pulse picks up the change at its next check, so an issue can stay visible until then. If it is still there after 24 hours, contact support with your organisation ID, the failing readiness check and the script output.
 
 ---
 
@@ -433,7 +452,7 @@ Use this to confirm onboarding is complete, whichever method you used:
 | --- | --- | --- |
 | Service Account exists | Host project | Required |
 | Pulse can impersonate the Service Account - `pulse-gateway-prod` holds `roles/iam.serviceAccountTokenCreator` on it | Service Account | **Automated path only** |
-| A valid JSON key for the Service Account held by Pulse | Pulse Cloud Management | **Manual path only** - the federated path has no key |
+| A valid JSON key for the Service Account held by Pulse | Pulse Connector Management | **Manual path only** - the federated path has no key |
 | Resource access bound - the custom role, or on the manual path `roles/viewer` with `roles/browser` | Organisation (or every project, if no organisation - manual path only) | Required |
 | The 11 required APIs enabled | Host project (where the Service Account lives) | Required |
 | `roles/billing.viewer` / Billing Account Viewer bound to the Service Account | Billing account | Required for cost and budget data |

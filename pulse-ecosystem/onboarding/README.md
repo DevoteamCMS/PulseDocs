@@ -20,7 +20,10 @@ This document describes what prerequisites, permissions Customer must have and a
 2. Add Cloud Provider
    Authenticate PULSE with your cloud providers. Onboard your Cloud Resources, Compliance Findings and Costs.
 
-3. Wait for resources, findings and costs to load
+3. Check your connector
+   In **Administration → Connector Management**, confirm every subscription, account or project you meant to onboard is listed and has no issues. Each cloud page ends with an *After Onboarding - Check It Worked* section that explains what to look for and how to fix it.
+
+4. Wait for resources, findings and costs to load
    Could take up to 24 hours.
 
 ## Onboarding Types

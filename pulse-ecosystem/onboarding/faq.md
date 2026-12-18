@@ -72,7 +72,7 @@ That means newly added accounts or subscriptions are picked up without you re-on
 | --- | --- |
 | AWS | Safe and effective - fix the cause, then deploy the stack again |
 | Google Cloud | Safe and effective - fix the cause, then run the same script again. It reuses the service account and role it created, and applies the remaining steps |
-| Azure | Safe, but it will **not** repair a partial run. The first step fails once the service principal exists and the script stops there - see [How do I rotate the SPN, or recover from a broken deployment?](#how-do-i-rotate-the-spn-or-recover-from-a-broken-deployment) |
+| Azure | Safe and effective - fix the cause, then run the same script again. It reuses the service principal that exists and applies the steps that were missing |
 
 ---
 
@@ -213,24 +213,41 @@ The CUR **S3 bucket is retained** (remove it manually as part of offboarding) an
 
 ### What access does Pulse need in my Azure tenant?
 
-Two built-in read-only roles - `Reader` and `Billing Reader` - assigned to the Pulse service principal at the scope you choose: the Root Management Group, specific Management Group(s), or individual subscriptions on the manual path. Only what falls inside that scope is visible to Pulse.
+Read-only access, through four built-in roles assigned to the Pulse service principal:
 
-Pulse reads the Azure **control plane** and your **cost and billing data** only. It cannot read the contents of disks, databases, storage accounts or virtual machines, and no Microsoft Graph or Entra application permissions are used, so the service principal cannot read directory data. See [Why Reader and Billing Reader, and nothing else?](#why-reader-and-billing-reader-and-nothing-else) below.
+- `Reader` and `Billing Reader`, at the scope you choose: the Root Management Group, specific Management Group(s), or individual subscriptions on the manual path. Only what falls inside that scope is visible to Pulse.
+- `Reservations Reader` and `Savings plan Reader`, tenant-wide. Azure keeps reservations and savings plans outside your management groups, so these two are assigned at tenant level.
+
+Pulse reads the Azure **control plane**, your **cost and billing data** and your **reservations and savings plans** only. It cannot read the contents of disks, databases, storage accounts or virtual machines, and no Microsoft Graph or Entra application permissions are used, so the service principal cannot read directory data. See [Which roles does Pulse get, and why are they all read-only?](#which-roles-does-pulse-get-and-why-are-they-all-read-only) below.
 
 ### What Azure permissions do I need to grant that access?
 
-Two, in your own tenant:
+Three, in your own tenant:
 
 - **Microsoft Entra ID** - `Cloud Application Administrator` or `Global Administrator` on the automated path, or `Application Developer` or higher on the manual path, to create the service principal or App Registration.
-- **Azure RBAC** at your chosen scope - `Owner` or `User Access Administrator`, to assign the two roles and the compliance policy initiative.
+- **Azure RBAC** at your chosen scope - `Owner` or `User Access Administrator` to assign `Reader` and `Billing Reader`, and `Owner` or `Resource Policy Contributor` to assign the compliance policy initiative.
+- **Azure RBAC** at tenant root scope `/` - `User Access Administrator` to assign `Reservations Reader` and `Savings plan Reader` tenant-wide. A Global Administrator gets it by [elevating access](https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin).
 
 Assigning at Root Management Group scope may require a Global Administrator to [elevate access](https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin) first, since root scope is not granted by default. The full table is on the [Azure onboarding page](azure.md#required-customer-roles).
 
 This privileged access is only used to *grant* Pulse its roles. Pulse itself never receives it.
 
-### Why Reader and Billing Reader, and nothing else?
+### Which roles does Pulse get, and why are they all read-only?
 
-`Reader` covers resource inventory and configuration; `Billing Reader` covers cost and billing data. Together they are the complete set - onboarding requires nothing beyond them. In particular, **no Microsoft Graph or Entra application permissions are used**, so the SPN cannot read directory data.
+Every role Pulse receives is a built-in Azure **reader** role. Pulse can see, but it cannot create, change, delete, buy or cancel anything:
+
+| Role | Scope | What Pulse reads with it |
+| --- | --- | --- |
+| `Reader` | Your chosen scope | Resource inventory and configuration |
+| `Billing Reader` | Your chosen scope | Cost and billing data |
+| `Reservations Reader` | Tenant-wide | Your reservations, so Pulse can report how much of them is used and recommend new ones |
+| `Savings plan Reader` | Tenant-wide | Your savings plans, for the same reporting and recommendations |
+
+That is the complete set. In particular, **no Microsoft Graph or Entra application permissions are used**, so the SPN cannot read directory data.
+
+`Reservations Reader` and `Savings plan Reader` are optional. Without them, Pulse cannot report on your reservations and savings plans, and everything else works as before.
+
+The stronger roles you need during onboarding, such as `Owner`, `User Access Administrator` or `Resource Policy Contributor`, are only used to *grant* these reader roles. Pulse itself never receives them.
 
 ### Why is there no separate cost export step for Azure?
 
@@ -266,12 +283,6 @@ To rotate, create a new secret on the same App Registration and update it in Pul
 
 Yes. Ensure you can see cost in the Azure portal first - see [Azure: enable the policy to view Azure usage charges](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/get-started-partners#enable-the-policy-to-view-azure-usage-charges). If cost is not visible to you, `Billing Reader` will not make it visible to Pulse either.
 
-### I ran the deployment twice and the second run failed with "already exists". Did something break?
-
-No, that is correct behaviour. A tenant can only hold one service principal for the Pulse application. Once it exists there is nothing left to create, so the failure is Azure telling you the deployment is already done.
-
-If your first run reached *All steps completed successfully*, you are finished - ignore the second run. If it stopped partway, see [How do I rotate the SPN, or recover from a broken deployment?](#how-do-i-rotate-the-spn-or-recover-from-a-broken-deployment) below, because simply running the script again will not repair it.
-
 ### Can I create a second service principal for Pulse in my tenant?
 
 No. There is no state in which two service principal objects for the Pulse application coexist in one tenant. A different object ID is only possible by deleting the existing service principal and creating a new one, which **replaces** it - along with any role assignments tied to the old object ID.
@@ -294,7 +305,7 @@ This is not self-service by design - releasing a binding is an internal action, 
 
 Delete the existing service principal, recreate it, and make sure Pulse re-verifies. The new service principal has a new object ID, so the old binding no longer matches. Redeploying **without** re-verifying in Pulse leaves a stale object ID on record and a connection that will not authenticate.
 
-Note that re-running the script on its own does not repair a partial deployment. The first step fails once the service principal exists, and the script stops there - so the role, policy and PAL steps that failed the first time are skipped again. Deleting the service principal first is what lets the script run through cleanly.
+To repair a partial deployment you do not need to delete anything: fix the cause and run the script again. It reuses the service principal and applies the steps that were missing.
 
 ### What does an object ID on its own prove?
 

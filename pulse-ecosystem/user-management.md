@@ -142,6 +142,6 @@ Give them the **Company User** role, then delegate them to their team's Asset Gr
 
 ## Next Steps
 
-- Connect your clouds on the **Cloud Management** page: [Cloud Onboarding](onboarding/README.md)
+- Connect your clouds on the **Connector Management** page: [Cloud Onboarding](onboarding/README.md)
 - Limit what users see to their own assets: [Asset Ownership](asset-ownership.md)
 - Learn more about the platform: [Pulse Ecosystem](README.md)
