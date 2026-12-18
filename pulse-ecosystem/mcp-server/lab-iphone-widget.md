@@ -14,7 +14,7 @@ description: "Put live Pulse cloud health figures on your iPhone Home Screen wit
 You put four live cloud health figures from Pulse on your iPhone Home Screen: budget used, spend against last month, open security alerts and compliance score. One look tells you whether anything needs your attention, without opening Pulse.
 {: .fs-6 .fw-300 }
 
-*Time: about 10 minutes. Last checked: December 2026. Widgets are a Claude beta feature, so requirements can change; see Anthropic's guide [Make your own Home Screen widgets with Claude for iOS](https://support.claude.com).*
+*Time: about 10 minutes. Last checked: December 2026. Widgets are a Claude beta feature, so requirements can change; see Anthropic's guide [Make your own Home Screen widgets with Claude for iOS](https://claude.com/resources/articles/make-widgets).*
 
 <details open markdown="block">
   <summary>
