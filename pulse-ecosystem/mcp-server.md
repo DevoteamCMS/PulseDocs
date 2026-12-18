@@ -4,12 +4,14 @@ layout: default
 parent: Pulse Ecosystem
 nav_order: 9
 permalink: /pulse-ecosystem/mcp-server/
+has_children: true
+has_toc: false
 ---
 
 # Pulse MCP Server
 {: .no_toc }
 
-Connect your AI assistant to Pulse and ask about your cloud estate in plain language - assets, costs, budgets, savings and compliance - without leaving the tool you already work in. The Pulse MCP server gives assistants such as Claude and Codex read-only access to the same data you see in Pulse, signed in as you.
+Connect Claude, Claude Code, Codex or another AI assistant to Pulse and ask about your cloud estate in plain language - assets, costs, budgets, savings and compliance - without leaving the tool you already work in. The Pulse MCP server gives assistants such as Claude and Codex read-only access to the same data you see in Pulse, signed in as you.
 {: .fs-6 .fw-300 }
 
 {: .important }
@@ -146,6 +148,8 @@ Ask in your own words. The assistant chooses which Pulse data to read.
 
 If you belong to more than one company in Pulse, say which one you mean. The assistant can list the companies you have access to.
 
+For ready-made prompts with example answers, see [What You Can Do with Pulse MCP](mcp-server/use-cases.md). For step-by-step projects, try the labs: [Build a Leadership Deck from Pulse with Claude](mcp-server/lab-leadership-deck.md) and [Cloud Health Widget on Your iPhone](mcp-server/lab-iphone-widget.md).
+
 ---
 
 ## What Your Assistant Can See
@@ -176,6 +180,16 @@ When Pulse refuses a question, the assistant gets the reason and passes it on, s
 | Your roles in the company do not allow it, and lists your roles | Your company has the feature, but your role does not open it. | Ask a Manager or Owner to change your role - see [User Management](user-management.md). |
 | You are not part of any Asset Group | Your access depends on delegation, and nothing is delegated to you yet. | Ask an Ownership Manager to delegate you - see [Asset Ownership](asset-ownership.md#delegating-users). |
 | You have no access to that company | The company is not one you belong to in Pulse. | Check the company name, or ask to be added to it. |
+
+---
+
+## Tips for Better Answers
+
+- **Name the company.** If you belong to more than one, say which one you mean.
+- **Set the period and currency.** "Last month, in euro" avoids a mismatch with what you see on a page.
+- **Ask how it got the number.** "Which period, currency and filters did you use?" makes figures easy to check in Pulse.
+- **Follow up.** "Now show only production" or "Which assets are behind that?" builds on the last answer.
+- **Save what works.** Keep your best prompts and run them every month for a consistent report.
 
 ---
 
@@ -224,6 +238,9 @@ Remove the Pulse server or connector in your AI app's settings. This ends that a
 
 ## Next Steps
 
+- Try ready-made prompts: [What You Can Do with Pulse MCP](mcp-server/use-cases.md)
+- [Lab: Build a Leadership Deck from Pulse with Claude](mcp-server/lab-leadership-deck.md)
+- [Lab: Cloud Health Widget on Your iPhone](mcp-server/lab-iphone-widget.md)
 - See what each tier includes: [Pulse Ecosystem](README.md)
 - Check who has which role: [User Management](user-management.md)
 - Limit what users, and their assistants, see to their own assets: [Asset Ownership](asset-ownership.md)
