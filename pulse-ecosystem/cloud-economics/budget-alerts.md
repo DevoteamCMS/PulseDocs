@@ -10,7 +10,7 @@ permalink: /pulse-ecosystem/cloud-economics/budget-alerts/
 # Budget & Alerts
 {: .no_toc }
 
-Budget & Alerts answers the question Cost Analysis cannot: *was this the plan?* A budget puts a monthly cap on a slice of spend - a subscription, a service, a team - and its alert thresholds tell the people you name as spend approaches it, while there is still time to act.
+Budget & Alerts answers the question Cost Analysis cannot: *was this the plan?* A budget puts a monthly, quarterly or annual cap on a slice of spend - a subscription, a service, a team - and its alert thresholds tell the people you name as spend approaches it, while there is still time to act.
 
 <details open markdown="block">
   <summary>
@@ -25,11 +25,11 @@ Budget & Alerts answers the question Cost Analysis cannot: *was this the plan?* 
 
 ## What the Page Is For
 
-![Budget & Alerts with the Daily Budget Progress chart, the Budget Coverage donut and the budgets table below them](../../assets/images/cloud-economics/budget-alerts.png)
+![Budget & Alerts with the budget progress chart, the Budget Coverage donut and the budgets table below them](../../assets/images/cloud-economics/budget-alerts.png)
 
 Three things work together:
 
-- **Daily Budget Progress** - one budget over one month: spend building up against the cap and its alert thresholds.
+- **Budget progress** - one budget over its period: spend building up against the cap and its alert thresholds.
 - **Budget Coverage** - how much of your estate has a budget at all.
 - **Budgets & Alerts** - every budget, how far through it you are, and which thresholds spend has passed.
 
@@ -39,7 +39,7 @@ On a first visit, start with coverage rather than with the budgets themselves. T
 
 ## Two Kinds of Budget
 
-The table holds budgets from two sources, and they behave differently:
+The table holds budgets from two sources, each on its own tab - **Native Budgets** and **Virtual Budgets** - and they behave differently:
 
 | | Cloud-native budget | Pulse budget (virtual) |
 | --- | --- | --- |
@@ -52,8 +52,6 @@ The table holds budgets from two sources, and they behave differently:
 **A Pulse budget is a virtual budget.** It lives only in Pulse and is never synced to your cloud provider, which is what lets it be set on scopes your cloud has no budget for - an Asset Group, for example, is Pulse's own grouping. A cloud-native budget is the opposite: it lives in your cloud, and Pulse only reads it.
 
 **Creating a budget in Pulse creates nothing in your cloud, and a cloud-native budget cannot be changed from Pulse.** It is the same read-only boundary that applies to the whole platform - see [The Core Platform](../README.md#the-core-platform).
-
-To see one kind at a time, use **All Filters** and filter on **Cloud Native** - virtual budgets are the ones that are not cloud-native.
 
 ---
 
@@ -83,7 +81,7 @@ Coverage follows the cloud provider selector in the header, so it can be read fo
 
 ## The Budgets Table
 
-Each row is one budget. The icon at the start of a row selects that budget for [Daily Budget Progress](#daily-budget-progress); the budget name opens its detail.
+Each row is one budget. The icon at the start of a row selects that budget for the [budget progress chart](#budget-progress); the budget name opens its detail.
 
 <details markdown="block" class="reference-box">
   <summary>Every column in the budget table</summary>
@@ -91,36 +89,38 @@ Each row is one budget. The icon at the start of a row selects that budget for [
 | Column | What it holds | Values |
 | --- | --- | --- |
 | **Budget Name** | The budget - click it to open its rules | Your own names |
-| **Subscription Name** | What the budget is set on | For a subscription budget, the subscription ID |
+| **Scope** | What the budget is set on | For example a subscription, a service or an Asset Group |
 | **Provider** | Which cloud the budget belongs to | AWS · Azure · Google Cloud |
-| **Current Cost** | Spend so far this month within the budget's scope | An amount |
-| **Budget** | The monthly cap | An amount |
-| **Health Status** | Current Cost as a share of Budget | A percentage - green below 100%, amber at 100%, red above |
+| **Current Cost** | Spend so far in the budget's period, within its scope. For an annual budget, that is the year to date | An amount |
+| **Budget Cap** | The cap for the period | An amount |
+| **Budget Period** | How long the cap runs for | Monthly · Quarterly · Annual |
+| **Health Status** | Current Cost as a share of Budget Cap | A percentage, with a bar that is red above 100% |
 | **Alert State** | The budget's thresholds, each highlighted once spend has passed it | One chip per threshold |
 
-Filter by **Budget Name**, **Budget Scope Type** or **Subscription Name**, or search. **All Filters** adds **Cloud Native**. The table exports to CSV in full; Alert State is not part of the export.
+Filter by **Budget Name**, **Budget Period**, **Scope** or **Scope Type**, or search. The table exports to CSV in full; Alert State is not part of the export.
 
 </details>
 
-**Health Status is progress, not a verdict.** It is simple arithmetic - this month's spend divided by the cap - so read it against the date. 40% on the 28th is comfortable; 40% on the 5th is heading for the cap well before month end.
+**Health Status is progress, not a verdict.** It is simple arithmetic - spend so far in the period divided by the cap - so read it against the date. On a monthly budget, 40% on the 28th is comfortable; 40% on the 5th is heading for the cap well before month end. On an annual budget, 50% is comfortable in October and a warning in March.
 
 **Alert State shows how far through the thresholds you are.** A budget with thresholds at 50%, 80% and 100% and a Health Status of 85% shows the first two chips highlighted. Where there are more thresholds than fit, the rest are summarised as **+1**, **+2** and so on.
 
-A budget that sits well under its cap month after month is worth a look too. It is money set aside that could be planned elsewhere.
+A budget that sits well under its cap period after period is worth a look too. It is money set aside that could be planned elsewhere.
 
 ---
 
-## Daily Budget Progress
+## Budget Progress
 
-![Daily Budget Progress for one budget over a month, with the cost line rising towards the budget cap and a line for each alert threshold](../../assets/images/cloud-economics/budget-alerts-progress.png)
+![The budget progress chart for one budget over a month, with the cost line rising towards the budget cap and a line for each alert threshold](../../assets/images/cloud-economics/budget-alerts-progress.png)
 
-Select a budget with the icon at the start of its row, and choose the month from **Date** - any of the last twelve. The chart draws three things:
+Select a budget with the icon at the start of its row. The chart follows that budget's period, and so does its title: **Monthly Budget Progress** shows one month day by day, **Annual Budget Progress** one year month by month. Choose which month or year from **Date**. The chart draws:
 
-- **Cost** - spend building up through the month.
-- **Budget** - the cap, a flat line across the month.
+- **Cost** - spend building up through the period.
+- **Budget** - the cap, a flat line across the period.
 - **Alert Set** - one line for each alert threshold.
+- **Forecasted** - on a monthly budget, a dashed line for where spend is heading by the end of the current month.
 
-**Where the Cost line crosses an Alert Set line is the day that threshold was passed.** The slope matters more than the height: a line on course to meet the cap by the 20th is the case to act on mid-month, rather than discover on the invoice. Hover any day for its figures.
+**Where the Cost line crosses an Alert Set line is when that threshold was passed.** The slope matters more than the height: a line on course to meet the cap by the 20th is the case to act on mid-month, rather than discover on the invoice. Hover any point for its figures.
 
 The selected budget is held in the page address, so a link to Budget & Alerts can point at a specific budget.
 
@@ -128,7 +128,7 @@ The selected budget is held in the page address, so a link to Budget & Alerts ca
 
 ## Adding a Budget
 
-**Add New Budget**, above the table, opens a panel: *Set a monthly spend cap for a scope and get alerted before it's exceeded.*
+**Add New Budget**, above the table, opens a panel: *Set a spend cap for a scope and get alerted before it's exceeded.*
 
 ![The Add New Budget panel, with the cloud provider choice, budget name, scope, budget cap and alert thresholds](../../assets/images/cloud-economics/budget-alerts-add.png)
 
@@ -136,8 +136,9 @@ The selected budget is held in the page address, so a link to Budget & Alerts ca
 2. **Budget Name** - something the people receiving the alert will recognise.
 3. **Scope** - what the budget applies to: **Asset Category**, **Asset Group**, **Cloud Provider**, **Cloud Service**, **Cloud Subscription** or **Cloud Tenant**.
 4. **The scope value** - the field takes the name of the scope you chose, and lists the matching items for that provider.
-5. **Budget Cap** - the monthly limit, in the currency selected in the header.
-6. **Alert Thresholds** - at least one. For each threshold, set the value as a percentage of the cap or as a fixed amount, using the toggle beside the field, and choose the **Email Recipients** from the users in your company. **Add New Threshold** adds another.
+5. **Budget Cap** - the limit for the period, in the currency selected in the header.
+6. **Budget Period** - **Monthly**, **Quarterly** or **Annual**. The unit under the cap follows it, for example *EUR/Quarter*.
+7. **Alert Thresholds** - at least one. For each threshold, set the value as a percentage of the cap or as a fixed amount, using the toggle beside the field, and choose the **Email Recipients** from the users in your company. **Add New Threshold** adds another.
 
 Save, and Pulse confirms *Budget created.* The cap and each threshold must be a number greater than 0, and a budget cannot be saved without at least one threshold: *Add at least one alert threshold.*
 
@@ -195,6 +196,11 @@ No. A budget is a cap for tracking and alerting. Nothing in Pulse stops, limits 
 {: .no_toc }
 
 Check three things. The tier: on Cloud Essentials no notifications are sent. The rules: a threshold whose **Set Rules** switch is off sends nothing. And the recipients on the threshold itself - each threshold notifies only its own list.
+
+### Can I set a budget for a quarter or a year?
+{: .no_toc }
+
+Yes. Choose **Quarterly** or **Annual** as the **Budget Period** when you add the budget, and enter the cap for that whole period. Current Cost, Health Status and the alert thresholds are then measured over the period rather than the month.
 
 ### Can a budget cover a team rather than a subscription?
 {: .no_toc }

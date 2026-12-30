@@ -91,7 +91,7 @@ Four KPI cards run across the top. Each is a link into the page that explains it
 
 | Card | Reads as | Takes you to |
 | --- | --- | --- |
-| **Total Savings per Month** | Money the recommendation engine thinks you can stop spending | Recommendations, pre-filtered to Cost and Sustainability |
+| **Total Estimated Monthly Savings** | Money the recommendation engine thinks you can stop spending | Recommendations, pre-filtered to Cost and Sustainability |
 | **Forecasted Cost for Current Month** | Where this month lands if consumption holds, with a trend badge against last month | Costs |
 | **Total Cloud Assets** | Every resource discovered across connected providers, and how that count moved | Assets |
 | **Active Security Alerts** | Open findings needing attention, and the change since the previous period | Security Alerts |
@@ -167,7 +167,7 @@ Multi-cloud spend, sliced whichever way matches how your business is organised.
 The page is titled **Cost Analysis** for customers who have the Cloud Economics service, where it also moves out of Cloud Essentials into its own section. The content described here is the same either way.
 {: .fs-3 }
 
-Four figures head the page: **Cost for Last Month**, **Cost for Current Month**, **Forecasted Cost for Current Month** (with a trend badge) and **Total Savings per Month**.
+Four figures head the page: **Cost for Last Month**, **Cost for Current Month**, **Forecasted Cost for Current Month** (with a trend badge) and **Total Estimated Monthly Savings**.
 
 The tabs beneath them re-cut the same spend along a different dimension:
 
@@ -201,9 +201,9 @@ Export the table to CSV at any point.
 
 Costs tells you what you spent. This page tells you whether that was the plan.
 
-![Budget and Alerts page with daily budget progress, coverage chart and budget table](../assets/images/cloud-inventory/budget-alerts.png)
+![Budget and Alerts page with budget progress, coverage chart and budget table](../assets/images/cloud-inventory/budget-alerts.png)
 
-The **Daily Budget Progress** chart tracks running spend against the budget for the period, so overspend shows up mid-month rather than on the invoice. **Budget Coverage** splits your subscriptions into those with a budget and those without, and calls out the uncovered percentage - usually the more revealing of the two on a first visit.
+The budget progress chart tracks running spend against the cap for the budget's period - a month, a quarter or a year - so overspend shows up early rather than on the invoice. **Budget Coverage** splits your subscriptions into those with a budget and those without, and calls out the uncovered percentage - usually the more revealing of the two on a first visit.
 
 The table lists every budget with its current cost, its limit, a health status and its alert state - both cloud-native budgets, read from your cloud, and virtual budgets, which are created in Pulse and exist only there (see [Two Kinds of Budget](cloud-economics/budget-alerts.md#two-kinds-of-budget)). Opening a row gives the spend history and the alert configuration - the thresholds and the recipients who would be notified.
 
@@ -213,14 +213,14 @@ On Cloud Essentials this page is visibility only: you can read budgets and see h
 <details markdown="block" class="reference-box">
   <summary>Columns in the budget table</summary>
 
-Budget Name, Subscription Name, Provider, Current Cost, Budget, Health Status, Alert State.
+Budget Name, Scope, Provider, Current Cost, Budget Cap, Budget Period, Health Status, Alert State.
 
 Alert rows within a budget add: Type, Threshold, Amount, Email.
 
 </details>
 
 <div class="takeaway" markdown="block">
-**What to do with it.** Start with **Budget Coverage** rather than the budgets themselves - the uncovered share tells you how much of your spend has no ceiling at all, and that is usually the finding. Check the **Daily Budget Progress** chart mid-month while there is still time to act, rather than discovering the overspend on the invoice. Watch Health Status for budgets that are consistently under: those are candidates for reallocating money rather than congratulation.
+**What to do with it.** Start with **Budget Coverage** rather than the budgets themselves - the uncovered share tells you how much of your spend has no ceiling at all, and that is usually the finding. Check the budget progress chart mid-month while there is still time to act, rather than discovering the overspend on the invoice. Watch Health Status for budgets that are consistently under: those are candidates for reallocating money rather than congratulation.
 </div>
 
 ---

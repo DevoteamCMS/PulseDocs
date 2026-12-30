@@ -80,9 +80,9 @@ The bar above the tabs applies to all four:
 | **Service** | Narrows to a service, such as virtual machines or SQL databases |
 | **Region** | Narrows to one or more regions |
 | **Amortized / Actual** | On the **Commitments** tab only: amortized cost (the purchase spread over the term) or the cash actually paid in the period |
-| **Tags** | Not part of this bar. Tag filters and tag breakdowns are on the **Commitments** and **Resources** tabs - see [Filtering and Grouping by Tag](#filtering-and-grouping-by-tag) |
+| **All Filters** | Adds **Asset Category**, **Asset Group**, **Cloud Tenant**, **Commitment Type** and **Tag**, and lets you choose which filters sit directly on the bar |
 
-Rate Optimisation can also be filtered by [Asset Group](../asset-ownership.md), to read it for a team or business unit rather than for a subscription or a tag value.
+Filter by [Asset Group](../asset-ownership.md) to read the page for a team or business unit, or by **Tag** to read it for one tag value - see [Filtering and Grouping by Tag](#filtering-and-grouping-by-tag).
 
 **Cost data as of**, on the right, is the last day with cost data. Cost data arrives one to three days late, so the period ends there rather than today.
 
@@ -150,7 +150,7 @@ One row per commitment that is in force today or whose term overlaps the period 
 
 ![The commitments table, with Expiring and Auto-renew off warnings under the names, utilisation coloured green or amber, and a 30-day utilisation bar per row](../../assets/images/cloud-economics/rate-optimisation-commitments-table.png)
 
-**Tag filter.** Pick a tag key and a value next to the table title to keep only the commitments whose benefit landed on resources carrying that tag - for example `cost-center : finance`. Each row then shows that tag's share of the commitment, based on actual consumption. The cards and charts above stay for the whole selection. See [Filtering and Grouping by Tag](#filtering-and-grouping-by-tag).
+**Tag filter.** Pick a tag key and a value next to the table title to keep only the commitments whose benefit landed on resources carrying that tag - for example `cost-center : finance`. Each row then shows that tag's share of the commitment, based on actual consumption. This filter narrows the table only; to narrow the cards and charts as well, use **Tag** under **All Filters**. See [Filtering and Grouping by Tag](#filtering-and-grouping-by-tag).
 
 ![The commitments table filtered by an Owner tag value picked next to the table title, leaving the two commitments whose benefit landed on resources carrying it](../../assets/images/cloud-economics/rate-optimisation-tag-filter.png)
 
@@ -193,7 +193,7 @@ A line below the cards says when the commitment prices were last updated, and ho
 
 ### Coverage by
 
-The same figures split by **Service**, **Subscription**, **Region** or **SKU**, largest eligible value first. Rows with uncovered spend link to the reservation recommendations in [Cost Savings](cost-savings.md).
+The same figures split by **Service**, **Subscription**, **Region**, **SKU** or the values of a **Tag** key you pick, largest eligible value first. Rows with uncovered spend link to the reservation recommendations in [Cost Savings](cost-savings.md).
 
 ![The Coverage by table split by service, with each row linking to the reservation recommendations in Cost Savings](../../assets/images/cloud-economics/rate-optimisation-coverage-by.png)
 
@@ -253,6 +253,8 @@ Tags answer who your commitments work for: which cost center, team or applicatio
 
 | Where | What you can do |
 | --- | --- |
+| All four tabs, **All Filters** | Pick a tag key and value under **Tag** to narrow the whole page - cards, charts and tables - to the resources carrying it |
+| **Coverage** tab, the **Coverage by** table | Pick a tag key to split eligible value, coverage, uncovered on-demand spend, net savings and effective savings rate by that tag's values |
 | **Commitments** tab, the commitments table | Pick a tag key and a value next to the table title to keep only the commitments whose benefit landed on resources carrying that tag, for example `cost-center : finance`. Each row then shows that tag's share of the commitment, based on actual consumption: its cost, savings and unused cost in the same proportion |
 | **Commitments** tab, a commitment's panel | Under **Where the benefit landed**, pick a tag key to add a column with each resource's value and a summary of shares of actual consumption, such as *Benefit by cost-center: finance 62% · platform 30% · No value 8%* |
 | **Resources** tab | Pick a tag key to add a column and a **Coverage by** table for that tag: per tag value, the resources, reserved and on-demand hours, coverage, reserved cost, uncovered on-demand cost and savings |
@@ -282,12 +284,10 @@ A savings plan, or a reservation with shared scope, can cover many resources at 
 
 Unused commitment has no resource behind it, so it is shared out across tag values in proportion to their consumption. A cost center that used 62% of a reservation also carries 62% of its unused cost.
 
-### What tags do not change
+### Whole page or one table
 {: .no_toc }
 
-- The **Overview** tab.
-- The cards and charts on the **Commitments** tab. They stay for the whole selection while the table narrows.
-- The **Coverage** tab. **Coverage by** splits by Service, Subscription, Region or SKU, not by tag. For coverage per tag value, use the **Coverage by** table on the Resources tab.
+**Tag** under **All Filters** narrows everything on the page. The tag filter next to the commitments table narrows that table only, while the cards and charts above it stay for the whole selection.
 
 Coverage by tag on the Resources tab is the reserved share of **hours**, not of pay-as-you-go value, so it can differ slightly from the Coverage tab.
 
@@ -334,7 +334,7 @@ A reservation gives the deeper discount but only for the exact resource type and
 ### Can I see what each cost center gets from our commitments?
 {: .no_toc }
 
-Yes, through tags. On the Resources tab, pick your cost center tag key: the **Coverage by** table shows, per value, reserved and on-demand hours, coverage, reserved cost and savings. To see which commitments a cost center uses and its share of each, filter the commitments table by that tag. See [Filtering and Grouping by Tag](#filtering-and-grouping-by-tag).
+Yes, through tags. To read the whole page for one cost center, choose its tag value under **All Filters**. To compare them, pick your cost center tag key on the Resources tab: the **Coverage by** table shows, per value, reserved and on-demand hours, coverage, reserved cost and savings. To see which commitments a cost center uses and its share of each, filter the commitments table by that tag. See [Filtering and Grouping by Tag](#filtering-and-grouping-by-tag).
 
 ### Why are a commitment's figures lower when I filter by tag?
 {: .no_toc }
@@ -374,4 +374,4 @@ No. Reservations and savings plans are bought and managed in your cloud provider
 ### Does Rate Optimisation cover Google Cloud?
 {: .no_toc }
 
-Not yet. Google Cloud committed use discounts are planned for a future release. Until then the page covers reservations and savings plans on Azure and AWS.
+Not yet. Google Cloud committed use discounts are planned for a future release. Until then the page covers reservations and savings plans on Azure and AWS. Eligible Google Cloud usage can still be listed on the Coverage and Resources tabs; read it as on-demand usage, without the commitments you hold there.

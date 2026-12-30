@@ -185,10 +185,10 @@ Not from this page. Exempt takes effect immediately and has no confirmation step
 
 [Recommendations](../cloud-inventory.md#recommendations) collects every kind of advice from your clouds - security, reliability, performance and more, as well as cost. Cost Savings is about cost only, and goes further with it: a saving per resource, a choice of options with their risk, exemptions, and a history of what was implemented.
 
-### Why do the savings here differ from Total Savings per Month in Cost Analysis?
+### Why do the savings here differ from Total Estimated Monthly Savings in Cost Analysis?
 {: .no_toc }
 
-They come from different lists. Total Savings per Month is taken from the cost recommendations described under [Recommendations](../cloud-inventory.md#recommendations); Cost Savings counts the costed savings on its own recommendations, resource by resource.
+They come from different lists. Total Estimated Monthly Savings is taken from the cost recommendations described under [Recommendations](../cloud-inventory.md#recommendations); Cost Savings counts the costed savings on its own recommendations, resource by resource.
 
 ### Who should act on a recommendation?
 {: .no_toc }
