@@ -49,7 +49,7 @@ Four cards head the page:
 | **Cost for Last Month** | Spend for the last full calendar month | - |
 | **Cost for Current Month** | Spend so far this month | - |
 | **Forecasted Cost for Current Month** | Where this month lands if consumption holds | The forecast against last month's cost |
-| **Total Savings per Month** | The monthly saving identified by your cost recommendations - the same figure as the Dashboard card of that name | The change since the previous period |
+| **Total Estimated Monthly Savings** | The monthly saving identified by your cost recommendations - the same figure as the Dashboard card of that name | The change since the previous period |
 
 **The cards do not follow the tabs, the period or the filters below them.** They always cover the whole scope set in the header, so they stay a fixed reference while you cut the spend underneath in different ways.
 
@@ -239,10 +239,10 @@ Costs for a day arrive once your cloud has billed it, so the day in progress is 
 
 The month it is being compared against had no cost, so there is no real percentage to show - the monthly view reads 0% and the daily view +9999%. The daily view also caps very large increases at +9999%. Compare the amounts in the row directly.
 
-### Why does Total Savings per Month differ from the savings on Cost Savings?
+### Why does Total Estimated Monthly Savings differ from the savings on Cost Savings?
 {: .no_toc }
 
-They come from different lists. Total Savings per Month is the same figure as the Dashboard card, drawn from the cost recommendations described under [Recommendations](../cloud-inventory.md#recommendations). [Cost Savings](cost-savings.md) counts only the costed savings on its own recommendations, per resource.
+They come from different lists. Total Estimated Monthly Savings is the same figure as the Dashboard card, drawn from the cost recommendations described under [Recommendations](../cloud-inventory.md#recommendations). [Cost Savings](cost-savings.md) counts only the costed savings on its own recommendations, per resource.
 
 ### I cannot find the Saved Views tab
 {: .no_toc }
